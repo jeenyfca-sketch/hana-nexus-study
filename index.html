@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="올리라이프 스토리 · 하나 넥서스 팀원의 개인 학습용 글로벌 체험 사례 영상입니다.">
 <meta name="twitter:image" content="https://jeenyfca-sketch.github.io/hana-nexus-study/hana-nexus-olylife-cases.png">
 <meta name="twitter:image:alt" content="하나넥서스(HANA NEXUS)와 올리라이프(OlyLife) 로고">
-<meta name="theme-color" content="#102B3A">
+<meta name="theme-color" content="#092961">
 <link rel="stylesheet" href="./subtitle-player.css?v=91cde0208723" data-oly-subtitle-style>
 <meta name="robots" content="noindex"><meta name="referrer" content="strict-origin">
 <link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
@@ -160,15 +160,20 @@ html,body {margin:0;background:#F4F7F8}
   font-family:"Cormorant Garamond";src:url("./cormorant-600i.woff2") format("woff2");
   font-style:italic;font-weight:600;font-display:swap
 }
-html[data-hana-view="study"],html[data-hana-view="study"] body {background:#fbfaf7}
+html[data-hana-view="study"],html[data-hana-view="study"] body {background:#f5f8fd}
 #ulilife-preview[data-app="nexus-story"] {
   --ul-text:#102e43;
-  --ul-bg:#fbfaf7;
-  --ul-line:#d5dfdf;
-  --ul-primary:#086e6b;
-  --ul-primary-hover:#085c5b;
+  --ul-bg:#f5f8fd;
+  --ul-line:#cddded;
+  --ul-header:#092961;
+  --ul-primary:#145aa6;
+  --ul-primary-hover:#0c448a;
+  --ul-primary-soft:#e8f2ff;
+  --ul-orange:var(--ul-soft);
+  --ul-orange-ink:var(--ul-primary-hover);
   --ul-green:var(--ul-primary);
   --ul-radius:14px;
+  accent-color:var(--ul-primary);
   color:var(--ul-text);
   padding:0;
   font:16px/1.6 Pretendard,"Malgun Gothic",sans-serif;
@@ -179,7 +184,7 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#fbfa
 #ulilife-preview[data-app="nexus-story"] .ul-phone {border:0;border-radius:0;min-height:100vh}
 #ulilife-preview[data-app="nexus-story"] header {
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px max(16px,calc((100% - 750px)/2));background:#102b3a;
+  padding:12px max(16px,calc((100% - 750px)/2));background:var(--ul-header);
 }
 #ulilife-preview[data-app="nexus-story"] .ul-brand-grid {
   margin:0;display:flex;align-items:center;gap:clamp(12px, 4vw, 24px);
@@ -196,28 +201,28 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#fbfa
   cursor:pointer;background:transparent;color:#fff;margin:0;min-height:44px;width:76px;
   font:inherit;font-size:14px;font-weight:600;padding:0 2px;border:0
 }
-#ulilife-preview[data-app="nexus-story"] #locale option {color:#102b3a;background:#fff}
+#ulilife-preview[data-app="nexus-story"] #locale option {color:var(--ul-header);background:#fff}
 #ulilife-preview[data-app="nexus-story"] [hidden] {display:none!important}
 #ulilife-preview[data-app="nexus-story"] #apply-fields {margin:18px 0 20px}
 #ulilife-preview[data-app="nexus-story"] #apply-fields label {display:block;font-size:15px;font-weight:650;margin:0;color:var(--ul-text)}
-#ulilife-preview[data-app="nexus-story"] #referrer {display:block;margin:6px 0;min-height:46px;font-size:16px;width:100%;border:1px solid #bfd2d6;border-radius:9px}
+#ulilife-preview[data-app="nexus-story"] #referrer {display:block;margin:6px 0;min-height:46px;font-size:16px;width:100%;border:1px solid var(--ul-line);border-radius:9px}
 #ulilife-preview #names-hint {display:block;color:#526a78;font-size:14px}
 #ulilife-preview[data-app="nexus-story"] #sm-remember {display:flex;align-items:center;gap:9px;cursor:pointer}
 #ulilife-preview[data-app="nexus-story"] #sm-keep {width:19px;height:19px;margin:0;min-height:0;accent-color:var(--ul-primary)}
 #ulilife-preview[data-app="nexus-story"] #sm-private {margin-left:28px;font-size:14px}
-#ulilife-preview #personal {display:block;color:#08635f;font-size:14px;line-height:1.5;font-weight:550}
-#ulilife-preview #once {display:block;margin:6px auto 0;padding:7px 10px;min-height:44px;background:transparent;border:none;color:#395864;font-size:15px;font-weight:550;text-decoration:underline;text-underline-offset:4px}
-#ulilife-preview #once:hover {background:#edf7f5}
+#ulilife-preview #personal {display:block;color:var(--ul-primary-hover);font-size:14px;line-height:1.5;font-weight:550}
+#ulilife-preview #once {display:block;margin:6px auto 0;padding:7px 10px;min-height:44px;background:transparent;border:none;color:#364f74;font-size:15px;font-weight:550;text-decoration:underline;text-underline-offset:4px}
+#ulilife-preview #once:hover {background:var(--ul-soft)}
 #ulilife-preview #resume {width:100%;font-weight:650;line-height:1.6}
 #ulilife-preview #returning-email {display:block;font-size:15px;font-weight:550;overflow-wrap:anywhere;white-space:normal}
 #ulilife-preview #pledge-preview {margin-top:14px;border-top:1px solid var(--ul-line);padding:0}
-#ulilife-preview #pledge-preview summary {color:#08635f;font-size:16px;font-weight:650;padding:13px 0;text-align:center}
+#ulilife-preview #pledge-preview summary {color:var(--ul-primary-hover);font-size:16px;font-weight:650;padding:13px 0;text-align:center}
 #ulilife-preview #pledge-preview small {display:block;color:#465e69;font-size:14px;line-height:1.6}
 #ulilife-preview #pledge-preview #preview-terms {margin:0 0 10px}
-#ulilife-preview[data-app="nexus-story"] #review-email {color:#08635f}
+#ulilife-preview[data-app="nexus-story"] #review-email {color:var(--ul-primary-hover)}
 #ulilife-preview[data-app="nexus-story"] #review-info {margin:12px 0 20px;font-size:16px}
 #ulilife-preview[data-app="nexus-story"] #request-review {width:100%;border-radius:10px;font-size:16px;margin:0 0 10px}
-#ulilife-preview[data-app="nexus-story"] #request-review:not([hidden]) + #check {background:#fff;border:1px solid #9db5ba;color:#08635f}
+#ulilife-preview[data-app="nexus-story"] #request-review:not([hidden]) + #check {background:#fff;border:1px solid #9bbbdc;color:var(--ul-primary-hover)}
 #ulilife-preview[data-app="nexus-story"] :is(#google,#sm-google,#check) {width:100%;border-radius:10px;font-size:16px;font-weight:650}
 #ulilife-preview[data-app="nexus-story"] #locale:focus-visible {outline-color:white}
 #ulilife-preview[data-app="nexus-story"] main {width:min(100%,784px);margin:auto;padding:0 18px 34px}
@@ -231,16 +236,16 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#fbfa
 }
 #ulilife-preview[data-app="nexus-story"] .ul-phone:has(.story-heading) .ul-brand-grid {display:none}
 #ulilife-preview[data-app="nexus-story"] .ul-phone:has(.story-heading) #locale {
-  color:#285852;outline-color:var(--ul-primary)
+  color:var(--ul-primary-hover);outline-color:var(--ul-primary)
 }
 #ulilife-preview[data-app="nexus-story"] .ul-phone:has(.story-heading) #story-manage {
   position:absolute;top:6px;left:var(--story-edge);margin:0;min-height:44px;
   width:auto;max-width:calc(100% - 124px);gap:6px;padding:0;
-  background:none;border:0;border-radius:4px;font-size:14px;color:#285852
+  background:none;border:0;border-radius:4px;font-size:14px;color:var(--ul-primary-hover)
 }
 #ulilife-preview #story-manage:hover strong {text-decoration:underline}
 #ulilife-preview #story-manage svg {width:14px}
-#ulilife-preview #story-manage b:not([hidden]) {color:#075958;background:#e7f6ef;padding:3px 6px;border-radius:6px}
+#ulilife-preview #story-manage b:not([hidden]) {color:var(--ul-primary-hover);background:var(--ul-soft);padding:3px 6px;border-radius:6px}
 #ulilife-preview #story-manage:has(b:not([hidden])) :is(span,svg) {display:none}
 #ulilife-preview[data-app="nexus-story"] .story-heading {
   text-align:center;margin:0 auto 22px
@@ -306,17 +311,17 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#fbfa
 }
 #ulilife-preview :is(#google,#sm-google).ul-google-login img {width:20px;height:20px;flex:none}
 #ulilife-preview :is(#google,#sm-google).ul-google-login:enabled:hover {background:#f2f6fc}
-#ulilife-preview :is(#google,#sm-google).ul-google-login:focus-visible {outline:3px solid #086e6b;outline-offset:3px}
+#ulilife-preview :is(#google,#sm-google).ul-google-login:focus-visible {outline:3px solid var(--ul-primary);outline-offset:3px}
 #ulilife-preview[data-app="nexus-story"] a {color:var(--ul-primary);text-underline-offset:3px}
 #ulilife-preview[data-app="nexus-story"] #pledge {padding:0;border:0;margin:0}
 #ulilife-preview #pledge-renew {font-size:15px;color:#81511b;margin:12px 0}
 #ulilife-preview #pledge-statement,#ulilife-preview #preview-terms,#ulilife-preview #sm-record blockquote {
   margin:18px 0 20px;padding:15px 16px;border-left:4px solid var(--ul-primary);
-  background:#ebf7f4;color:#0c4244;font-size:18px;line-height:1.65;font-weight:650
+  background:var(--ul-soft);color:#103e73;font-size:18px;line-height:1.65;font-weight:650
 }
 #ulilife-preview #pledge .pledge-field {display:block;margin:16px 0;text-align:left}
 #ulilife-preview #pledge .pledge-field span {display:block;color:#465e69;font-size:14px;margin-bottom:4px;font-weight:600}
-#ulilife-preview #pledge-name {display:block;width:100%;border:1px solid #9db5ba;border-radius:9px;min-height:46px;font-size:17px;padding:10px 12px}
+#ulilife-preview #pledge-name {display:block;width:100%;border:1px solid #9bbbdc;border-radius:9px;min-height:46px;font-size:17px;padding:10px 12px}
 #ulilife-preview #pledge .pledge-info {font-size:14px;color:#506672;line-height:1.65;margin:14px 0}
 #ulilife-preview[data-app="nexus-story"] .ul-study-agreement {font-size:16px;gap:12px;line-height:1.7;margin:18px 0 24px}
 #ulilife-preview[data-app="nexus-story"] .ul-study-agreement input {flex-shrink:0;margin:0}
@@ -337,11 +342,11 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#fbfa
 #ulilife-preview main:has([data-panel="cases"]:not([hidden])) h1 img {width:clamp(116px,32vw,152px);margin:0}
 #ulilife-preview #story-manage {
   display:flex;align-items:center;gap:9px;width:min(100%,470px);min-height:48px;
-  margin:16px auto 0;padding:10px 14px;background:#ebf6f3;color:#085c5b;
-  border:1px solid #b6d8d1;border-radius:12px;text-decoration:none;font-size:15px;
+  margin:16px auto 0;padding:10px 14px;background:var(--ul-soft);color:var(--ul-primary-hover);
+  border:1px solid var(--ul-line);border-radius:12px;text-decoration:none;font-size:15px;
 }
-#ulilife-preview #story-manage:hover {background:#dff1ec}
-#story-manage span {font-size:13px;font-weight:600;border-right:1px solid #9ec8bf;padding-right:9px}
+#ulilife-preview #story-manage:hover {background:#d8eaff}
+#story-manage span {font-size:13px;font-weight:600;border-right:1px solid #9bbbdc;padding-right:9px}
 #story-manage strong {margin-right:auto}
 #story-manage b {font-size:14px;line-height:1.3}
 #ulilife-preview[data-app="nexus-story"] .sm-admin {max-width:680px;text-align:left}
@@ -349,16 +354,20 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#fbfa
 #ulilife-preview .sm-admin .sm-nav a {display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
 #ulilife-preview .sm-admin h1 {font-size:30px;letter-spacing:-.04em;margin:12px 0 18px}
 #ulilife-preview .sm-admin h2 {font-size:20px;letter-spacing:-.025em;margin:0}
-#ulilife-preview .sm-admin #sm-count {color:var(--ul-primary)}
+#ulilife-preview .sm-admin #sm-count {color:var(--ul-primary-hover);background:var(--ul-soft);padding:2px 9px;border-radius:8px}
+#ulilife-preview .sm-admin #sm-pending > p {background:var(--ul-soft);color:var(--ul-primary-hover);padding:14px;border-radius:10px}
 #ulilife-preview .sm-admin #sm-notice {font-size:15px;color:#6c4628;margin:10px 0}
 #ulilife-preview .sm-admin #sm-notice:empty {display:none}
 #ulilife-preview .sm-admin button {
   margin:0;min-height:44px;width:auto;cursor:pointer;color:var(--ul-primary);
   background:white;font:inherit;font-weight:650;font-size:15px;
-  border-radius:10px;border:1px solid #bfd2d6;padding:8px 15px
+  border-radius:10px;border:1px solid var(--ul-line);padding:8px 15px
 }
 #ulilife-preview .sm-admin button[data-decision=approved] {
   background:var(--ul-primary);border-color:var(--ul-primary);color:white
+}
+#ulilife-preview .sm-admin button:is([data-decision=rejected],[data-decision=suspended]) {
+  border-color:#efc5c1;color:#a33026
 }
 #ulilife-preview .sm-admin button:enabled:hover {filter:brightness(.93)}
 #ulilife-preview .sm-admin button:disabled {cursor:wait;opacity:.65}
@@ -373,7 +382,7 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#fbfa
 #ulilife-preview .sm-admin article div:first-child {min-width:0}
 #ulilife-preview .sm-admin article div:last-child {display:flex;flex:none;gap:10px}
 #ulilife-preview .sm-admin article :is(strong,span,small) {display:block}
-#ulilife-preview .sm-admin article span {font-size:15px;color:#08635f}
+#ulilife-preview .sm-admin article span {font-size:15px;color:var(--ul-primary-hover)}
 #ulilife-preview .sm-admin article small {font-size:14px;color:#526572}
 #ulilife-preview .sm-admin .sm-timezone {font-size:14px;margin:0 0 12px}
 #ulilife-preview .sm-admin article time {display:inline-block;font-variant-numeric:tabular-nums}
@@ -389,7 +398,7 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#fbfa
 }
 #ulilife-preview #sm-document::backdrop {background:#071f32a6}
 #ulilife-preview #sm-document .sm-doc-nav {
-  position:sticky;top:0;background:#102b3a;color:white;display:flex;align-items:center;
+  position:sticky;top:0;background:var(--ul-header);color:white;display:flex;align-items:center;
   justify-content:space-between;gap:10px;padding:10px 18px;font-size:14px
 }
 #ulilife-preview #sm-document .sm-paper {padding:clamp(16px,4vw,26px)}
@@ -417,8 +426,8 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#fbfa
 }
 
 #ulilife-preview .sm-admin article .hn-history{display:block;margin:10px 0 12px;min-width:0}
-#ulilife-preview .sm-admin article .hn-history button{min-height:40px;padding:7px 13px;background:white;color:#086763;border:1px solid #9abfbc;border-radius:10px;font-size:14px}
-#ulilife-preview .sm-admin article .hn-history div:not([hidden]){display:block;background:#f1f7f7;padding:12px;border-radius:10px;margin-top:8px;max-height:246px;overflow:auto;color:#112f3d;text-align:left}
+#ulilife-preview .sm-admin article .hn-history button{min-height:40px;padding:7px 13px;background:white;color:var(--ul-primary-hover);border:1px solid #9bbbdc;border-radius:10px;font-size:14px}
+#ulilife-preview .sm-admin article .hn-history div:not([hidden]){display:block;background:#f1f6ff;padding:12px;border-radius:10px;margin-top:8px;max-height:246px;overflow:auto;color:#112f3d;text-align:left}
 #ulilife-preview .sm-admin article .hn-history small,#ulilife-preview .sm-admin article .hn-history b,#ulilife-preview .sm-admin article .hn-history div time{display:block;font-size:14px;line-height:1.55;overflow-wrap:anywhere;white-space:normal}
 #ulilife-preview .sm-admin article .hn-history div time{color:#49646d;font-variant-numeric:tabular-nums}
 #ulilife-preview .sm-admin article .hn-history b{margin-top:10px}
@@ -550,4 +559,4 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#fbfa
   <button class="os-close" id="back" aria-label="체험사례 목록으로 돌아가기"><span aria-hidden="true">←</span></button>
   <div id="video-slot"></div>
 </dialog>
-<script type="module" src="./team-cases.js?v=88a8c3e55ea0"></script></body></html>
+<script type="module" src="./team-cases.js?v=baff5947c511"></script></body></html>
