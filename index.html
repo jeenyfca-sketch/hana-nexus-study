@@ -254,11 +254,14 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#fbfa
   font:italic 600 clamp(42px,12vw,60px)/1.08 "Cormorant Garamond",Georgia,serif;
   color:#f6e5bc;letter-spacing:-.025em;border-radius:18px
 }
-#ulilife-preview .story-heading h1::before,#ulilife-preview .story-heading h1::after {
-  content:"";position:absolute;z-index:-1;border:1px solid #e9d19640;inset:-115% 78% 8% -40%;
-  border-radius:50%;box-shadow:0 0 0 14px #f7e7ba08,0 0 0 36px #f7e7ba06
+/* Scale the globe with the title block and soften the land directly behind the lettering. */
+#ulilife-preview .story-heading h1::before {
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:50%;top:109%;transform:translate(-50%,-50%);height:234%;aspect-ratio:1;
+  background:url("./story-globe.svg") center/contain no-repeat;opacity:.43;
+  -webkit-mask-image:radial-gradient(ellipse 43% 52% at 50% 29%,#0002 32%,#000 97%);
+  mask-image:radial-gradient(ellipse 43% 52% at 50% 29%,#0002 32%,#000 97%)
 }
-#ulilife-preview .story-heading h1::after {inset:8% -40% -115% 78%}
 #ulilife-preview .story-heading h1 img {
   display:block;width:clamp(168px,47vw,222px);height:auto;margin:0 auto 1px
 }
