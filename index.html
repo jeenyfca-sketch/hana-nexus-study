@@ -250,23 +250,23 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#fbfa
 }
 #ulilife-preview[data-app="nexus-story"] .story-heading h1 {
   position:relative;isolation:isolate;overflow:hidden;margin:0 auto;padding:18px 0 24px;
-  background:linear-gradient(116deg,#0a3e34,#105344 50%,#093e36);
+  background:radial-gradient(ellipse 56% 112% at 50% 103%,#092961,#0c448a 60%,#092a59);
   font:italic 600 clamp(42px,12vw,60px)/1.08 "Cormorant Garamond",Georgia,serif;
   color:#f6e5bc;letter-spacing:-.025em;border-radius:18px
 }
 /* Scale the globe with the title block and soften the land directly behind the lettering. */
 #ulilife-preview .story-heading h1::before {
   content:"";position:absolute;z-index:-1;pointer-events:none;
-  left:50%;top:109%;transform:translate(-50%,-50%);height:234%;aspect-ratio:1;
-  background:url("./story-globe.svg") center/contain no-repeat;opacity:.43;
-  -webkit-mask-image:radial-gradient(ellipse 43% 52% at 50% 29%,#0002 32%,#000 97%);
-  mask-image:radial-gradient(ellipse 43% 52% at 50% 29%,#0002 32%,#000 97%)
+  left:50%;top:111%;transform:translate(-50%,-50%);height:242%;aspect-ratio:1;
+  background:url("./story-globe.svg?v=blue") center/contain no-repeat;opacity:.85;
+  --globe-fade:radial-gradient(ellipse 44% 30% at 50% 29%,rgb(0 0 0 / .22) 34%,#000 99%);
+  -webkit-mask-image:var(--globe-fade);mask-image:var(--globe-fade)
 }
 #ulilife-preview .story-heading h1 img {
   display:block;width:clamp(168px,47vw,222px);height:auto;margin:0 auto 1px
 }
 #ulilife-preview[data-app="nexus-story"] .story-heading h1 span {
-  display:block;white-space:nowrap
+  display:block;white-space:nowrap;text-shadow:0 1px 4px #03204580
 }
 @media (min-width:640px) {
   #ulilife-preview[data-app="nexus-story"] .ul-phone:has(.story-heading) > header {padding-block:17px}
@@ -279,12 +279,12 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#fbfa
 @media (max-height:740px) {
   #ulilife-preview[data-app="nexus-story"] .story-heading {margin-bottom:14px}
   #ulilife-preview .story-heading .story-brand {width:154px;margin-bottom:12px}
-  #ulilife-preview[data-app="nexus-story"] .story-heading h1 {font-size:40px;padding:10px 0 16px}
+  #ulilife-preview[data-app="nexus-story"] .story-heading h1 {font-size:40px;padding:14px 0 16px}
   #ulilife-preview .story-heading h1 img {width:160px}
 }
 @media (max-height:640px) and (max-width:375px) {
   #ulilife-preview .story-heading .story-brand {width:140px;margin-bottom:8px}
-  #ulilife-preview[data-app="nexus-story"] .story-heading h1 {font-size:36px;padding-block:6px 12px}
+  #ulilife-preview[data-app="nexus-story"] .story-heading h1 {font-size:36px;padding-block:13px 12px}
   #ulilife-preview[data-app="nexus-story"] [data-panel="auth"]:not([hidden]) {padding:14px}
   #ulilife-preview[data-app="nexus-story"] [data-panel="auth"] #new-login > .ul-sub {line-height:1.5;margin-bottom:12px}
   #ulilife-preview[data-app="nexus-story"] [data-panel="auth"] #apply-fields {margin:12px 0}
