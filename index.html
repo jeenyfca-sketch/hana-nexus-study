@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko" data-hana-view="study" prefix="og: https://ogp.me/ns#"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=yes">
 <meta name="application-name" content="OlyLife Story"><meta name="apple-mobile-web-app-title" content="OlyLife Story"><title>OlyLife Story | 하나 넥서스</title>
 <meta name="description" content="올리라이프 스토리 · 하나 넥서스 팀원의 개인 학습용 영상입니다.">
 <link rel="canonical" href="https://jeenyfca-sketch.github.io/hana-nexus-study/">
@@ -431,12 +431,87 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#f5f8
 #ulilife-preview .sm-admin article .hn-history div time{color:#49646d;font-variant-numeric:tabular-nums}
 #ulilife-preview .sm-admin article .hn-history b{margin-top:10px}
 #ulilife-preview .sm-admin article .hn-history [hidden]{display:none!important}
+
+/* Kakao's in-app browser may not expose pinch zoom. Give the reading view
+   its own reflowing text size, and keep browser pinch zoom available. */
+html[data-hana-view="study"],html[data-hana-view="study"] body,#player {touch-action:pan-x pan-y pinch-zoom}
+#ulilife-preview[data-app="nexus-story"] #story-size {
+  font:650 14px/1.3 Pretendard,sans-serif;color:var(--ul-primary-hover);
+  padding:5px 8px;border:0;background:var(--ul-primary-soft);min-height:40px;
+  width:auto;max-width:96px;cursor:pointer
+}
+#ulilife-preview[data-app="nexus-story"] #story-size[aria-pressed=true] {background:var(--ul-primary-hover);color:white}
+#ulilife-preview[data-app="nexus-story"] .ul-phone:has(.story-heading) #story-manage {max-width:calc(100% - 225px)}
+@media(max-width:460px){
+  #ulilife-preview[data-app="nexus-story"] #story-manage :is(span,svg){display:none}
+  #ulilife-preview[data-app="nexus-story"] #story-manage b:not([hidden]){font-size:12px;padding:2px}
+  #ulilife-preview[data-app="nexus-story"] #story-manage:has(b:not([hidden])) strong{display:none}
+}
+@media(min-width:640px) and (max-width:760px){
+  #ulilife-preview .story-heading .story-brand{width:148px;top:20px}
+}
+#ulilife-preview[data-app="nexus-story"] #shared-clip {color:#0c448a;font-weight:600;margin:12px auto 18px}
+html.story-large #ulilife-preview #story-main :is(p,label,select,input,button,summary,blockquote,small,.ul-tag,#personal,#notice) {
+  font-size:19px;line-height:1.55;height:auto;white-space:normal;overflow-wrap:anywhere
+}
+html.story-large #ulilife-preview #story-main :is(h2,h3){font-size:24px;line-height:1.45}
+html.story-large #ulilife-preview #story-main :is(.ul-filters,.ul-category-filter){gap:10px}
+@media(max-width:440px){
+  html.story-large #ulilife-preview #story-main :is(.ul-filters,.ul-category-filter){grid-template-columns:minmax(0,1fr)}
+}
+#ulilife-preview .ul-item .story-share,#player .story-share {display:grid;gap:8px;margin-top:10px}
+#ulilife-preview .ul-item .story-share button,#player .story-share button {
+  cursor:pointer;width:100%;margin:0;min-height:46px;padding:10px 9px;border:1px solid #94b6da;
+  background:#eaf3ff;color:#0c448a;border-radius:12px;font:650 16px/1.4 Pretendard,sans-serif
+}
+#ulilife-preview .ul-item .story-share button+button,#player .story-share button+button{
+  background:transparent;border-color:transparent;color:#355879;font-size:15px;text-decoration:underline;text-underline-offset:4px
+}
+.story-share [role=status]{color:#0c448a;text-align:center;font-size:15px}
+.story-share [role=status]:empty{display:none}
+.story-share textarea{display:block;box-sizing:border-box;width:100%;margin-top:8px;font:16px/1.5 system-ui;overflow-wrap:anywhere}
+
+#player .os-bar button{font-family:Pretendard,sans-serif;background:#11569f;border-color:#4e8bc7;font-size:16px;min-height:44px}
+#player .os-bar button:disabled{opacity:.5}
+#player .os-bar>button{font-weight:650}
+#player .story-zoom[hidden]{display:none}
+#player .story-zoom{display:flex;align-items:center;gap:5px}
+#player .story-zoom button{min-width:44px;padding:0 6px;font-size:22px;font-variant-numeric:tabular-nums}
+#player .story-zoom button:nth-child(2){font-size:15px;min-width:58px}
+html:has(#player.story-wide[open]){overflow:hidden}
+#player.story-wide[open],#player .os-viewer.os-expanded {
+  box-sizing:border-box;inset:0;width:100%;height:100vh;height:100dvh;max-height:none;max-width:none;
+  margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#000
+}
+#player.story-wide[open] .os-close,#player.story-wide[open] .oly-subtitles>:not(.os-viewer) {display:none}
+#player .os-viewer.os-expanded{
+  position:fixed;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+}
+#player .os-expanded .os-bar{padding:6px 10px;gap:6px;background:#092961}
+#player .os-expanded .os-frame {width:100%;flex:1 1 0%;min-height:0!important;max-height:none;aspect-ratio:auto}
+#player .os-expanded .os-controls:not(:has(label)){display:none}
+#player .os-expanded .os-controls{padding:4px 12px}
+#player .os-expanded .os-captions{min-height:0;max-height:32dvh;padding:8px 12px}
+#player .os-expanded .os-frame.story-zoomed {overflow:auto;overscroll-behavior:contain}
+#player .os-expanded .story-zoomed video {inset:0 auto auto 0;max-width:none;max-height:none}
+#player .story-zoomed .hn-viewer {
+  left:calc(var(--story-scroll-x,0px) + 5%)!important;top:calc(var(--story-scroll-y,0px) + 12%)!important;
+  width:90%!important;font-size:clamp(10px,3vw,16px)!important
+}
+@media(max-width:480px){
+  #player:not(.story-wide)[open] {padding:10px;width:calc(100vw - 12px);max-width:100vw;box-sizing:border-box}
+  #player .os-expanded .os-bar:has(.story-zoom)>span{display:none}
+}
+
+#player .story-zoom-caption:not([hidden]){background:#071628;color:white;white-space:pre-line;text-align:center;flex:none;font:650 clamp(18px,4.8vw,24px)/1.4 Pretendard,sans-serif;min-height:2.8em;max-height:32dvh;padding:7px 12px;overflow:auto;word-break:keep-all;overflow-wrap:anywhere}
 </style></head><body><div id="ulilife-preview" data-view="cases" data-platform="hana-nexus" data-app="nexus-story"><div class="ul-stage"><section class="ul-phone">
   <header><div class="ul-brand-grid">
     <div class="ul-brand-group"><div class="ul-logo ul-brand"><img src="./olylink-logo.svg" alt="HANA NEXUS"></div></div>
     <div class="ul-brand-group"><div class="ul-logo"><img src="./olylife-display.svg" alt="OlyLife"></div></div>
   </div>
-    <label class="story-lang"><span data-t>언어</span><select id="locale"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label>
+    <button id="story-size" type="button" aria-pressed="false">글자 크게</button>
+    <label class="story-lang"><span data-t>언어</span><select id="locale"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="de">Deutsch</option></select></label>
   </header>
   <main id="story-main">
     <a id="story-manage" href="./?approvals=story">
@@ -450,6 +525,7 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#f5f8
         <span>Global Story</span>
       </h1>
     </div>
+    <p id="shared-clip" class="ul-sub" role="status" hidden></p>
     <div data-panel="auth">
       <div id="returning" hidden>
         <button type="button" id="resume" class="ul-primary"><bdi id="returning-email"></bdi><span data-t>이 계정으로 계속하기</span></button>
@@ -556,4 +632,4 @@ html[data-hana-view="study"],html[data-hana-view="study"] body {background:#f5f8
   <button class="os-close" id="back" aria-label="체험사례 목록으로 돌아가기"><span aria-hidden="true">←</span></button>
   <div id="video-slot"></div>
 </dialog>
-<script type="module" src="./team-cases.js?v=baff5947c511"></script></body></html>
+<script type="module" src="./team-cases.js?v=2325a6ac8ada"></script></body></html>
